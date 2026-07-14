@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lótus · Sessão de Planejamento</title>
+<style>
+  :root{
+    --clay:#9c4a2e;
+    --clay-dark:#6f341f;
+    --clay-light:#c97a52;
+    --cream:#f7f2e8;
+    --cream-2:#efe6d6;
+    --ink:#2c2420;
+    --ink-soft:#5a4f47;
+    --leaf:#5c6b4a;
+    --gold:#c9974f;
+    --danger:#a83c2e;
+    --ok:#4a6b4f;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.5;
+  }
+  .app{max-width:900px;margin:0 auto;padding:0 20px 80px;}
+  header.top{
+    background:var(--clay);
+    color:var(--cream);
+    padding:34px 20px 30px;
+    text-align:center;
+    margin-bottom:34px;
+  }
+  header.top .mark{
+    font-size:11px;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    opacity:.85;
+    margin-bottom:10px;
+  }
+  header.top h1{
+    font-size:26px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  header.top p{margin:0;font-size:13px;opacity:.85;letter-spacing:.02em;}
+  .lotus-glyph{font-size:22px;margin-bottom:8px;display:block;}
+
+  .steps-nav{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-bottom:30px;
+  }
+  .steps-nav span{
+    width:34px;height:2px;background:var(--cream-2);
+  }
+  .steps-nav span.active{background:var(--clay);}
+  .steps-nav span.done{background:var(--gold);}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--cream-2);
+    border-radius:var(--radius);
+    padding:28px 26px;
+    margin-bottom:22px;
+  }
+  .card h2{
+    font-size:12px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--clay);
+    margin:0 0 22px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--cream-2);
+  }
+  label{
+    display:block;
+    font-size:12px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    text-transform:uppercase;
+  }
+  input[type=text],input[type=date]{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid #d8cfc0;
+    border-radius:var(--radius);
+    font-size:15px;
+    font-family:inherit;
+    color:var(--ink);
+    background:var(--cream);
+  }
+  input:focus{outline:2px solid var(--clay-light);outline-offset:1px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr;}}
+
+  .tier-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px;}
+  @media(max-width:640px){.tier-row{grid-template-columns:repeat(2,1fr);}}
+  .tier-btn{
+    border:1px solid #d8cfc0;
+    background:var(--cream);
+    border-radius:var(--radius);
+    padding:14px 6px;
+    text-align:center;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    color:var(--ink);
+    transition:.15s;
+  }
+  .tier-btn:hover{border-color:var(--clay-light);}
+  .tier-btn.selected{background:var(--clay);border-color:var(--clay);color:#fff;}
+  .tier-btn small{display:block;font-weight:400;font-size:10px;letter-spacing:.05em;text-transform:uppercase;opacity:.75;margin-top:3px;}
+
+  .cat-block{margin-bottom:20px;}
+  .cat-title{
+    font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--leaf);margin-bottom:10px;
+  }
+  .svc-list{display:flex;flex-direction:column;gap:2px;}
+  .svc-item{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 12px;border-radius:var(--radius);cursor:pointer;
+    border:1px solid transparent;
+  }
+  .svc-item:hover{background:var(--cream);}
+  .svc-item.checked{background:#fbf3ea;border-color:#eddcc6;}
+  .svc-item .left{display:flex;align-items:center;gap:10px;}
+  .svc-item input{width:16px;height:16px;accent-color:var(--clay);}
+  .svc-item .name{font-size:14.5px;}
+  .svc-item .price{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .price-edit{display:flex;align-items:center;gap:5px;}
+  .price-edit .cifrao{font-size:13px;color:var(--ink-soft);}
+  .price-edit input[type=number]{
+    width:88px;padding:6px 7px;border:1px solid #d8cfc0;border-radius:var(--radius);
+    font-size:13px;text-align:right;font-family:inherit;color:var(--ink);background:#fff;
+    font-variant-numeric:tabular-nums;
+  }
+  .price-edit input[type=number]:focus{outline:2px solid var(--clay-light);outline-offset:1px;}
+  .reserva-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 12px;margin-top:6px;background:var(--cream);border-radius:var(--radius);
+    border:1px solid var(--cream-2);
+  }
+  .reserva-row .name{font-size:14.5px;}
+  .reserva-row .hint-inline{font-size:11.5px;color:var(--ink-soft);display:block;margin-top:2px;}
+
+  .actions{display:flex;justify-content:space-between;margin-top:8px;gap:10px;}
+  .btn{
+    border:none;border-radius:var(--radius);padding:13px 26px;font-size:13px;
+    letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer;
+  }
+  .btn-primary{background:var(--clay);color:#fff;}
+  .btn-primary:hover{background:var(--clay-dark);}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid #d8cfc0;}
+  .btn-ghost:hover{border-color:var(--clay);color:var(--clay);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+
+  .hint{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+  .error{font-size:12.5px;color:var(--danger);margin-top:6px;display:none;}
+
+  /* RESULTS */
+  .result-header{
+    background:var(--clay);color:#fff;padding:24px 26px;border-radius:var(--radius);margin-bottom:22px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;
+  }
+  .result-header .names{font-size:19px;font-weight:600;letter-spacing:.02em;color:var(--gold);}
+  .result-header .meta{font-size:12.5px;opacity:.85;margin-top:4px;}
+  .result-header .countdown{text-align:right;}
+  .result-header .countdown .num{font-size:26px;font-weight:700;color:var(--gold);}
+  .result-header .countdown .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);opacity:.9;}
+
+  table.fin{width:100%;border-collapse:collapse;font-size:14px;}
+  table.fin th{
+    text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-soft);border-bottom:1px solid var(--cream-2);padding:8px 6px;
+  }
+  table.fin td{padding:9px 6px;border-bottom:1px solid var(--cream-2);}
+  table.fin td.num,table.fin th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  table.fin tr.total td{border-top:2px solid var(--clay);border-bottom:none;font-weight:700;padding-top:12px;}
+  .budget-note{margin-top:14px;padding:12px 14px;border-radius:var(--radius);font-size:13.5px;}
+  .budget-note.ok{background:#eef2ea;color:var(--ok);}
+  .budget-note.over{background:#f5e9e5;color:var(--danger);}
+
+  .urgent-block{border:1px solid var(--danger);background:#fbeeeb;border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;}
+  .urgent-block h3{margin:0 0 10px;color:var(--danger);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;}
+
+  .month-block{margin-bottom:18px;}
+  .month-title{
+    font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--clay);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--cream-2);
+  }
+  .checklist-item{display:flex;align-items:flex-start;gap:10px;padding:6px 2px;font-size:14.5px;}
+  .checklist-item .box{
+    width:16px;height:16px;border:1.5px solid var(--ink-soft);border-radius:2px;flex-shrink:0;margin-top:2px;
+  }
+  .checklist-item .txt strong{font-weight:600;}
+  .checklist-item .area{font-size:12px;color:var(--ink-soft);}
+
+  .print-only{display:none;}
+  @media print{
+    header.top,.steps-nav,.actions,.no-print{display:none !important;}
+    .print-only{display:block;}
+    body{background:#fff;}
+    .card{border:none;padding:0;}
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <span class="lotus-glyph">✿</span>
+    <div class="mark">Lótus recepções</div>
+    <h1>Sessão de Planejamento Lótus</h1>
+    <p>Um plano de ação sob medida antes de fecharmos contrato</p>
+  </header>
+
+  <div class="steps-nav no-print">
+    <span id="nav1" class="active"></span>
+    <span id="nav2"></span>
+    <span id="nav3"></span>
+  </div>
+
+  <!-- STEP 1 -->
+  <div id="step1" class="card">
+    <h2>1 · Dados do casal</h2>
+    <div class="grid2">
+      <div>
+        <label>Nome noivo(a) 1</label>
+        <input type="text" id="noivo1" placeholder="Ex: Marina">
+      </div>
+      <div>
+        <label>Nome noivo(a) 2</label>
+        <input type="text" id="noivo2" placeholder="Ex: Rafael">
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label>Data do casamento</label>
+        <input type="date" id="dataCasamento">
+      </div>
+      <div></div>
+    </div>
+    <label style="margin-top:6px;">Faixa de investimento pretendida</label>
+    <div class="tier-row" id="tierRow"></div>
+    <div class="error" id="step1error">Preencha os nomes, a data do casamento e escolha uma faixa de investimento para continuar.</div>
+    <div class="actions">
+      <span></span>
+      <button class="btn btn-primary" onclick="goStep(2)">Avançar</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="card" style="display:none;">
+    <h2>2 · Serviços de interesse do casal</h2>
+    <p class="hint" style="margin-top:-14px;margin-bottom:18px;">Marque o que o casal já pretende contratar. Os valores vêm da referência de mercado da Lótus para a faixa escolhida — clique no valor para ajustar com o número real negociado; o total no diagnóstico é atualizado automaticamente.</p>
+    <div id="serviceGroups"></div>
+    <div id="reservaRow"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="goStep(1)">Voltar</button>
+      <button class="btn btn-primary" onclick="generateResult()">Gerar plano personalizado</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" style="display:none;">
+    <div class="result-header">
+      <div>
+        <div class="names" id="resNames"></div>
+        <div class="meta" id="resMeta"></div>
+      </div>
+      <div class="countdown">
+        <div class="num" id="resCountdown"></div>
+        <div class="lbl">dias até o evento</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Resumo financeiro estimado</h2>
+      <table class="fin">
+        <thead>
+          <tr><th>Serviço</th><th class="num">Estimativa (faixa)</th></tr>
+        </thead>
+        <tbody id="finBody"></tbody>
+        <tfoot>
+          <tr class="total"><td>Total estimado</td><td class="num" id="finTotal"></td></tr>
+        </tfoot>
+      </table>
+      <div class="budget-note" id="budgetNote"></div>
+    </div>
+
+    <div id="urgentWrap"></div>
+
+    <div class="card">
+      <h2>Checklist personalizado</h2>
+      <div id="checklistWrap"></div>
+    </div>
+
+    <div class="actions no-print">
+      <button class="btn btn-ghost" onclick="goStep(2)">Ajustar serviços</button>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost" onclick="window.print()">Imprimir</button>
+        <button class="btn btn-ghost" id="pdfBtn" onclick="baixarPDF()">Baixar PDF</button>
+        <button class="btn btn-primary" onclick="resetAll()">Nova consulta</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- DADOS BASE (planilha financeira Lótus) ---------- */
+const TIERS = [20000,40000,60000,80000,100000];
+
+const SERVICES = [
+  {key:'espaco', name:'Espaço para a Festa', cat:'Espaço & Estrutura', price:[3000,5000,5500,6000,6000]},
+  {key:'iluminacao', name:'Iluminação e Sonorização', cat:'Espaço & Estrutura', price:[1500,3500,4000,5000,5500]},
+  {key:'gerador', name:'Gerador', cat:'Espaço & Estrutura', price:[0,800,1000,1200,1500]},
+  {key:'transfer', name:'Transfer / Manobristas', cat:'Espaço & Estrutura', price:[0,0,0,800,1000]},
+
+  {key:'buffet', name:'Buffet', cat:'Gastronomia', price:[4500,8500,14000,16000,20000]},
+  {key:'bolo_doces', name:'Bolos e Doces', cat:'Gastronomia', price:[800,1400,1700,2000,2500]},
+  {key:'drinks', name:'Drinks e Chopp', cat:'Gastronomia', price:[0,1300,1500,2400,2800]},
+
+  {key:'decoracao', name:'Decoração', cat:'Visual & Papelaria', price:[2500,5000,6000,8500,10000]},
+  {key:'convites', name:'Convites e Papelaria', cat:'Visual & Papelaria', price:[100,200,500,1000,1500]},
+  {key:'lembrancinhas', name:'Lembrancinhas', cat:'Visual & Papelaria', price:[200,300,500,1000,1200]},
+  {key:'acessorios', name:'Acessórios e Joias', cat:'Visual & Papelaria', price:[0,0,400,500,900]},
+
+  {key:'maquiagem', name:'Maquiagem e Beleza', cat:'Beleza & Trajes', price:[600,1000,1500,2000,2000]},
+  {key:'vestido_terno', name:'Vestido e Terno', cat:'Beleza & Trajes', price:[1700,3500,4800,6000,8000]},
+  {key:'massagistas', name:'Massagistas', cat:'Beleza & Trajes', price:[0,0,0,500,500]},
+
+  {key:'cerimonial', name:'Cerimonial (coordenação do dia)', cat:'Cerimônia & Entretenimento', price:[2000,2500,3500,5000,6000]},
+  {key:'celebrante', name:'Celebrante', cat:'Cerimônia & Entretenimento', price:[0,0,500,500,500]},
+  {key:'banda_dj', name:'Banda / DJ', cat:'Cerimônia & Entretenimento', price:[600,2000,3800,4000,5000]},
+
+  {key:'foto_filme', name:'Fotografia e Filmagem', cat:'Registro & Extras', price:[2000,3000,3800,6000,10000]},
+  {key:'cabine', name:'Cabine de Fotos', cat:'Registro & Extras', price:[0,0,1000,1500,1500]},
+  {key:'recreador', name:'Recreador (Kids)', cat:'Registro & Extras', price:[0,0,500,600,600]},
+  {key:'lua_mel', name:'Lua de Mel', cat:'Registro & Extras', price:[0,1500,4000,7000,10000]},
+];
+const RESERVA_PRICE = [500,500,1500,2500,3000]; // "Outros / Reserva" -- somado automaticamente
+
+/* ---------- CHECKLIST BASE (checklist de atividades Lótus) ----------
+   days = quantos dias antes do evento a atividade idealmente é feita
+   tags = [] significa item "core" (sempre aparece, independente dos serviços marcados) */
+const CHECKLIST = [
+  {t:'Definir orçamento do casamento', area:'Planejamento', days:300, tags:[]},
+  {t:'Definir a data do casamento', area:'Planejamento', days:300, tags:[]},
+  {t:'Contratar assessoria/cerimonial do casamento', area:'Cerimonial', days:300, tags:['cerimonial']},
+  {t:'Criar site de casamento', area:'Site e Lista de Presentes', days:300, tags:[]},
+
+  {t:'Definir prioridades de investimento', area:'Cerimonial', days:270, tags:['cerimonial']},
+  {t:'Começar a lista de convidados', area:'Planejamento', days:270, tags:[]},
+  {t:'Escolher endereço personalizado do site', area:'Site e Lista de Presentes', days:270, tags:[]},
+  {t:'Pesquisar fotógrafos', area:'Fotografia', days:270, tags:['foto_filme']},
+  {t:'Pesquisar decoração', area:'Decoração', days:270, tags:['decoracao']},
+
+  {t:'Reservar espaço da recepção', area:'Local da Recepção', days:240, tags:['espaco']},
+  {t:'Contratar fotógrafo', area:'Fotografia', days:240, tags:['foto_filme']},
+  {t:'Contratar decoração', area:'Decoração', days:240, tags:['decoracao']},
+  {t:'Contratar banda (se houver)', area:'Banda', days:240, tags:['banda_dj']},
+  {t:'Pesquisar buffet', area:'Buffet', days:240, tags:['buffet']},
+  {t:'Contratar músicos da cerimônia', area:'Músicos - Cerimônia', days:240, tags:['banda_dj']},
+
+  {t:'Criar playlist do casamento', area:'DJ', days:210, tags:['banda_dj']},
+  {t:'Criar playlist para banda (se houver)', area:'Banda', days:210, tags:['banda_dj']},
+  {t:'Contratar celebrante da cerimônia', area:'Celebrante', days:210, tags:['celebrante']},
+  {t:'Verificar documentação do casamento civil', area:'Cartório', days:210, tags:[]},
+  {t:'Contratar buffet', area:'Buffet', days:210, tags:['buffet']},
+  {t:'Definir tom e modelo do vestido das madrinhas', area:'Padrinhos e Madrinhas', days:210, tags:[]},
+  {t:'Iniciar pesquisa do vestido de noiva', area:'Vestido', days:210, tags:['vestido_terno']},
+
+  {t:'Pesquisar convites e identidade visual', area:'Convites e Papelaria', days:180, tags:['convites']},
+  {t:'Pesquisar bolo do casamento', area:'Bolo', days:180, tags:['bolo_doces']},
+  {t:'Pesquisar cabelo e maquiagem', area:'Beleza', days:180, tags:['maquiagem']},
+  {t:'Definir cardápio da festa', area:'Buffet', days:180, tags:['buffet']},
+  {t:'Contratar bar de drinks (se houver)', area:'Bar de Drinks', days:180, tags:['drinks']},
+  {t:'Pesquisar e orçar bebidas', area:'Bebidas', days:180, tags:['drinks']},
+  {t:'Contratar bolo', area:'Bolo', days:180, tags:['bolo_doces']},
+  {t:'Contratar iluminação e sonorização', area:'Iluminação e Sonorização', days:180, tags:['iluminacao']},
+
+  {t:'Definir roupa do noivo', area:'Trajes Masculinos', days:150, tags:['vestido_terno']},
+  {t:'Finalizar lista de convidados', area:'Planejamento', days:150, tags:[]},
+  {t:'Definir vestido de noiva', area:'Vestido', days:150, tags:['vestido_terno']},
+  {t:'Contratar convites', area:'Convites e Papelaria', days:150, tags:['convites']},
+  {t:'Degustar doces', area:'Doces', days:150, tags:['bolo_doces']},
+  {t:'Degustar bolo', area:'Bolo', days:150, tags:['bolo_doces']},
+  {t:'Degustar bem-casados', area:'Bem-casados', days:150, tags:['bolo_doces']},
+  {t:'Contratar bebidas', area:'Bebidas', days:150, tags:['drinks']},
+  {t:'Enviar Save the Date', area:'Convites / Site', days:150, tags:[]},
+  {t:'Planejar e reservar lua de mel', area:'Lua de Mel', days:150, tags:['lua_mel']},
+
+  {t:'Verificar responsável pelo suporte dos doces', area:'Doces', days:120, tags:['bolo_doces']},
+  {t:'Verificar necessidade de forminhas', area:'Forminhas de Doces', days:120, tags:['bolo_doces']},
+  {t:'Contratar dia da noiva', area:'Beleza', days:120, tags:['maquiagem']},
+  {t:'Contratar doces', area:'Doces', days:120, tags:['bolo_doces']},
+  {t:'Contratar bem-casados', area:'Bem-casados', days:120, tags:['bolo_doces']},
+  {t:'Definir brincos e acessórios da noiva', area:'Acessórios e Joias', days:120, tags:['acessorios']},
+  {t:'Criar lista de presentes', area:'Site e Lista de Presentes', days:120, tags:[]},
+  {t:'Verificar documentação da igreja', area:'Igreja', days:120, tags:[]},
+  {t:'Enviar Save the Date (reforço)', area:'Site', days:120, tags:[]},
+  {t:'Enviar convites para caligrafia', area:'Convites e Papelaria', days:120, tags:['convites']},
+
+  {t:'Definir topo do bolo', area:'Bolo', days:90, tags:['bolo_doces']},
+  {t:'Indicar salão para madrinhas', area:'Beleza', days:90, tags:['maquiagem']},
+  {t:'Pesquisar referências para o buquê', area:'Decoração', days:90, tags:['decoracao']},
+  {t:'Agendar filmagem pré-casamento', area:'Filmagem', days:90, tags:['foto_filme']},
+  {t:'Agendar fotos pré-casamento', area:'Fotografia', days:90, tags:['foto_filme']},
+  {t:'Definir acessórios do noivo', area:'Trajes Masculinos', days:90, tags:['vestido_terno']},
+  {t:'Contratar limpeza dos toaletes', area:'Segurança e Limpeza', days:90, tags:[]},
+  {t:'Contratar manobristas', area:'Segurança e Limpeza', days:90, tags:['transfer']},
+  {t:'Contratar seguranças', area:'Segurança', days:90, tags:[]},
+  {t:'Fazer curso de noivos', area:'Igreja', days:90, tags:[]},
+  {t:'Dar entrada no casamento civil', area:'Cartório', days:90, tags:[]},
+  {t:'Contratar cabine de fotos', area:'Cabine de Fotos', days:90, tags:['cabine']},
+  {t:'Contratar gerador', area:'Gerador', days:90, tags:['gerador']},
+  {t:'Contratar recreador infantil', area:'Recreador (Kids)', days:90, tags:['recreador']},
+
+  {t:'Iniciar entrega dos convites', area:'Convites e Papelaria', days:60, tags:['convites']},
+  {t:'Encomendar lembrancinhas', area:'Lembrancinhas', days:60, tags:['lembrancinhas']},
+  {t:'Agendar degustação final do cardápio', area:'Buffet', days:60, tags:['buffet']},
+  {t:'Reservar hotel da noite de núpcias', area:'Núpcias', days:60, tags:[]},
+  {t:'Contratar carro da noiva', area:'Transporte', days:60, tags:['transfer']},
+  {t:'Contratar dia do noivo', area:'Barbearia', days:60, tags:[]},
+  {t:'Escolher música da entrada e primeira dança', area:'DJ', days:60, tags:['banda_dj']},
+  {t:'Definir ordem do cortejo', area:'Cerimonial', days:60, tags:['cerimonial']},
+  {t:'Contratar massagistas para o dia da noiva', area:'Massagistas', days:60, tags:['massagistas']},
+
+  {t:'Agendar teste de cabelo e maquiagem', area:'Beleza', days:30, tags:['maquiagem']},
+  {t:'Definir músicas da cerimônia', area:'Músicos - Cerimônia', days:30, tags:['banda_dj']},
+  {t:'Finalizar entrega dos convites', area:'Convites', days:30, tags:['convites']},
+  {t:'Imprimir cardápios', area:'Papelaria', days:30, tags:['buffet']},
+  {t:'Fazer confirmações de presença (RSVP)', area:'Cerimonial', days:30, tags:['cerimonial']},
+  {t:'Reunião de roteiro do casamento', area:'Cerimonial', days:30, tags:['cerimonial']},
+  {t:'Escrever votos do casamento', area:'Planejamento', days:30, tags:[]},
+  {t:'Confirmar número final de convidados ao buffet', area:'Buffet', days:30, tags:['buffet']},
+  {t:'Confirmar todos os fornecedores', area:'Cerimonial', days:15, tags:['cerimonial']},
+
+  {t:'Verificar pagamentos realizados', area:'Cerimonial', days:7, tags:['cerimonial']},
+  {t:'Verificar entrega de itens no local', area:'Cerimonial', days:7, tags:['cerimonial']},
+  {t:'Combinar horários de chegada (pais, padrinhos, crianças)', area:'Cerimonial', days:7, tags:['cerimonial']},
+  {t:'Retirar roupa do noivo', area:'Trajes Masculinos', days:7, tags:['vestido_terno']},
+  {t:'Retirar vestido de noiva', area:'Vestido', days:7, tags:['vestido_terno']},
+];
+
+/* ---------- STATE ---------- */
+let state = {tierIndex:null, selectedServices:new Set(), priceOverrides:{}};
+
+function getPrice(key){
+  if(state.priceOverrides[key]!==undefined) return state.priceOverrides[key];
+  if(key==='reserva') return RESERVA_PRICE[state.tierIndex];
+  const s = SERVICES.find(s=>s.key===key);
+  return s.price[state.tierIndex];
+}
+
+/* ---------- BUILD STEP 1: tiers ---------- */
+const tierRow = document.getElementById('tierRow');
+TIERS.forEach((v,i)=>{
+  const btn = document.createElement('div');
+  btn.className='tier-btn';
+  btn.innerHTML = `R$ ${v.toLocaleString('pt-BR')}<small>faixa ${i+1}</small>`;
+  btn.onclick = ()=>{
+    state.tierIndex = i;
+    state.priceOverrides = {};
+    document.querySelectorAll('.tier-btn').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    renderServiceGroups();
+  };
+  tierRow.appendChild(btn);
+});
+
+/* ---------- BUILD STEP 2: services grouped by category ---------- */
+function renderServiceGroups(){
+  const cats = [...new Set(SERVICES.map(s=>s.cat))];
+  const wrap = document.getElementById('serviceGroups');
+  wrap.innerHTML='';
+  cats.forEach(cat=>{
+    const block = document.createElement('div');
+    block.className='cat-block';
+    const title = document.createElement('div');
+    title.className='cat-title';
+    title.textContent=cat;
+    block.appendChild(title);
+    const list = document.createElement('div');
+    list.className='svc-list';
+    SERVICES.filter(s=>s.cat===cat).forEach(s=>{
+      const price = state.tierIndex!==null ? getPrice(s.key) : null;
+      const row = document.createElement('div');
+      row.className='svc-item'+(state.selectedServices.has(s.key)?' checked':'');
+      row.innerHTML = `
+        <label class="left" style="cursor:pointer;flex:1;">
+          <input type="checkbox" ${state.selectedServices.has(s.key)?'checked':''} data-key="${s.key}">
+          <span class="name">${s.name}</span>
+        </label>
+        <span class="price-edit">
+          <span class="cifrao">R$</span>
+          <input type="number" min="0" step="50" ${state.tierIndex===null?'disabled':''}
+                 value="${price!==null? price:''}" data-price-key="${s.key}">
+        </span>
+      `;
+      row.querySelector('input[type=checkbox]').addEventListener('change', (e)=>{
+        if(e.target.checked) state.selectedServices.add(s.key);
+        else state.selectedServices.delete(s.key);
+        row.classList.toggle('checked', e.target.checked);
+      });
+      row.querySelector('input[type=number]').addEventListener('change', (e)=>{
+        const v = parseFloat(e.target.value);
+        state.priceOverrides[s.key] = isNaN(v)? 0 : v;
+      });
+      list.appendChild(row);
+    });
+    block.appendChild(list);
+    wrap.appendChild(block);
+  });
+  renderReservaRow();
+}
+
+function renderReservaRow(){
+  const wrap = document.getElementById('reservaRow');
+  const price = state.tierIndex!==null ? getPrice('reserva') : null;
+  wrap.innerHTML = `
+    <div class="reserva-row">
+      <span class="name">Outros / Reserva para imprevistos
+        <span class="hint-inline">Incluída automaticamente no total, mesmo sem marcação — ajuste se quiser.</span>
+      </span>
+      <span class="price-edit">
+        <span class="cifrao">R$</span>
+        <input type="number" min="0" step="50" ${state.tierIndex===null?'disabled':''}
+               value="${price!==null? price:''}" data-price-key="reserva">
+      </span>
+    </div>
+  `;
+  wrap.querySelector('input[type=number]').addEventListener('change', (e)=>{
+    const v = parseFloat(e.target.value);
+    state.priceOverrides['reserva'] = isNaN(v)? 0 : v;
+  });
+}
+renderServiceGroups();
+
+/* ---------- NAVIGATION ---------- */
+function goStep(n){
+  if(n===2){
+    const n1=document.getElementById('noivo1').value.trim();
+    const n2=document.getElementById('noivo2').value.trim();
+    const data=document.getElementById('dataCasamento').value;
+    if(!n1||!n2||!data||state.tierIndex===null){
+      document.getElementById('step1error').style.display='block';
+      return;
+    }
+    document.getElementById('step1error').style.display='none';
+    renderServiceGroups();
+  }
+  ['step1','step2','step3'].forEach((id,i)=>{
+    document.getElementById(id).style.display = (i+1===n)?'block':'none';
+  });
+  ['nav1','nav2','nav3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.classList.remove('active','done');
+    if(i+1<n) el.classList.add('done');
+    if(i+1===n) el.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function baixarPDF(){
+  const btn = document.getElementById('pdfBtn');
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Gerando PDF...';
+
+  const source = document.getElementById('step3');
+  const clone = source.cloneNode(true);
+  clone.querySelectorAll('.no-print').forEach(n=>n.remove());
+  clone.style.background = '#ffffff';
+  clone.style.padding = '4px 2px';
+
+  const opt = {
+    margin: [10,8,10,8],
+    filename: `${state.pdfName || 'sessao-lotus'}.pdf`,
+    image: {type:'jpeg', quality:0.98},
+    html2canvas: {scale:2, backgroundColor:'#ffffff', useCORS:true},
+    jsPDF: {unit:'mm', format:'a4', orientation:'portrait'},
+    pagebreak: {mode:['avoid-all','css','legacy']}
+  };
+
+  html2pdf().set(opt).from(clone).save().then(()=>{
+    btn.disabled = false;
+    btn.textContent = original;
+  }).catch((err)=>{
+    console.error(err);
+    btn.disabled = false;
+    btn.textContent = original;
+    alert('Não foi possível gerar o PDF automaticamente. Use o botão "Imprimir" e escolha "Salvar como PDF" na janela de impressão.');
+  });
+}
+
+function resetAll(){
+  state = {tierIndex:null, selectedServices:new Set(), priceOverrides:{}};
+  document.getElementById('noivo1').value='';
+  document.getElementById('noivo2').value='';
+  document.getElementById('dataCasamento').value='';
+  document.querySelectorAll('.tier-btn').forEach(b=>b.classList.remove('selected'));
+  renderServiceGroups();
+  goStep(1);
+}
+
+/* ---------- GENERATE RESULT ---------- */
+function fmtBRL(v){ return 'R$ '+v.toLocaleString('pt-BR'); }
+
+function generateResult(){
+  const n1=document.getElementById('noivo1').value.trim();
+  const n2=document.getElementById('noivo2').value.trim();
+  const dataStr=document.getElementById('dataCasamento').value;
+  const weddingDate = new Date(dataStr+'T00:00:00');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const tierIdx = state.tierIndex;
+  const tierValue = TIERS[tierIdx];
+
+  document.getElementById('resNames').textContent = `${n1} & ${n2}`;
+  state.pdfName = `sessao-lotus-${n1}-${n2}`.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+  document.getElementById('resMeta').textContent =
+    `Casamento em ${weddingDate.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})} · Faixa de investimento: ${fmtBRL(tierValue)}`;
+  const diffDays = Math.round((weddingDate-today)/86400000);
+  document.getElementById('resCountdown').textContent = diffDays>=0 ? diffDays : '0';
+
+  /* ---- resumo financeiro ---- */
+  const finBody = document.getElementById('finBody');
+  finBody.innerHTML='';
+  let total=0;
+  SERVICES.filter(s=>state.selectedServices.has(s.key)).forEach(s=>{
+    const val = getPrice(s.key);
+    total+=val;
+    finBody.innerHTML += `<tr><td>${s.name}</td><td class="num">${fmtBRL(val)}</td></tr>`;
+  });
+  const reserva = getPrice('reserva');
+  total+=reserva;
+  finBody.innerHTML += `<tr><td>Outros / Reserva para imprevistos</td><td class="num">${fmtBRL(reserva)}</td></tr>`;
+  document.getElementById('finTotal').textContent = fmtBRL(total);
+
+  const note = document.getElementById('budgetNote');
+  const diffBudget = tierValue-total;
+  if(diffBudget>=0){
+    note.className='budget-note ok';
+    note.textContent = `Dentro da faixa escolhida. Sobram cerca de ${fmtBRL(diffBudget)} para negociação ou itens extras.`;
+  } else {
+    note.className='budget-note over';
+    note.textContent = `Os serviços marcados ultrapassam a faixa em cerca de ${fmtBRL(Math.abs(diffBudget))}. Vale rever prioridades com o casal ou considerar a próxima faixa.`;
+  }
+  const smallNote = document.createElement('div');
+  smallNote.className='hint';
+  smallNote.style.marginTop='8px';
+  smallNote.textContent = 'Valores de referência com base no histórico de fornecedores da Lótus para a faixa selecionada. Ao negociar, substitua pelos valores reais de cada fornecedor.';
+  note.after(smallNote);
+
+  /* ---- checklist filtrado ----
+     O checklist original foi desenhado para um casal que começa a se planejar
+     10 meses (300 dias) antes do evento. Como a consulta pode acontecer com
+     mais ou menos tempo de sobra, recalculamos o cronograma de forma relativa:
+     ele sempre começa no mês seguinte ao da consulta (não faz sentido pedir
+     algo "para ontem") e todas as tarefas são distribuídas proporcionalmente
+     entre esse início e a data do casamento, preservando a ordem e a
+     importância relativa de cada etapa. Quanto menos tempo houver, mais
+     comprimido (e mais urgente) fica o cronograma. */
+  const REFERENCE_SPAN = 300; // maior prazo do checklist original (10 meses), usado como referência de proporção
+
+  let idealStart = new Date(today.getFullYear(), today.getMonth()+1, 1); // 1º dia do mês seguinte
+  let tightTimeline = false;
+  if(idealStart >= weddingDate){
+    // não há nem um mês inteiro de sobra: usa hoje como início e sinaliza prazo apertado
+    idealStart = new Date(today);
+    tightTimeline = true;
+  }
+  const availableSpan = Math.max(1, Math.round((weddingDate-idealStart)/86400000));
+  const scale = availableSpan/REFERENCE_SPAN;
+
+  const items = CHECKLIST.filter(it => it.tags.length===0 || it.tags.some(tag=>state.selectedServices.has(tag)));
+  items.forEach(it=>{
+    const scaledDays = Math.round(it.days*scale);
+    const due = new Date(weddingDate); due.setDate(due.getDate()-scaledDays);
+    if(due<today) due.setTime(today.getTime());
+    it._due = due;
+  });
+  items.sort((a,b)=>a._due-b._due);
+
+  const overdue = items.filter(it=>it._due.getTime()<=today.getTime());
+  const upcoming = items.filter(it=>it._due.getTime()>today.getTime());
+
+  const urgentWrap = document.getElementById('urgentWrap');
+  urgentWrap.innerHTML='';
+  if(tightTimeline){
+    const warn = document.createElement('div');
+    warn.className='urgent-block';
+    warn.innerHTML = `<h3>Prazo apertado</h3><p style="margin:0;font-size:14px;">Faltam poucos dias para o casamento — o cronograma abaixo foi comprimido para caber no tempo restante. Priorize os fornecedores essenciais e resolva tudo em paralelo sempre que possível.</p>`;
+    urgentWrap.appendChild(warn);
+  }
+  if(overdue.length){
+    const box = document.createElement('div');
+    box.className='urgent-block';
+    box.innerHTML = `<h3>Começar agora (${overdue.length})</h3>`;
+    overdue.forEach(it=>{
+      box.innerHTML += `<div class="checklist-item"><span class="box"></span><span class="txt"><strong>${it.t}</strong><br><span class="area">${it.area}</span></span></div>`;
+    });
+    urgentWrap.appendChild(box);
+  }
+
+  const monthNames=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const groups = {};
+  const order = [];
+  upcoming.forEach(it=>{
+    const key = it._due.getFullYear()+'-'+it._due.getMonth();
+    if(!groups[key]){ groups[key]=[]; order.push(key); }
+    groups[key].push(it);
+  });
+
+  const clWrap = document.getElementById('checklistWrap');
+  clWrap.innerHTML='';
+  order.forEach(key=>{
+    const [y,m] = key.split('-').map(Number);
+    const block = document.createElement('div');
+    block.className='month-block';
+    block.innerHTML = `<div class="month-title">${monthNames[m]} de ${y}</div>`;
+    groups[key].forEach(it=>{
+      block.innerHTML += `<div class="checklist-item"><span class="box"></span><span class="txt"><strong>${it.t}</strong><br><span class="area">${it.area}</span></span></div>`;
+    });
+    clWrap.appendChild(block);
+  });
+  if(!items.length){
+    clWrap.innerHTML = '<p class="hint">Nenhum serviço selecionado ainda — volte e marque ao menos um serviço para gerar o checklist.</p>';
+  }
+
+  goStep(3);
+}
+</script>
+</body>
+</html>
